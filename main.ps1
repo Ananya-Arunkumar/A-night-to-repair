@@ -4,6 +4,21 @@ at a shady  spot. Objective is to fix the bug and get
 the computer working again but if they pry too much,
 the scary entity awakens and kills the computer and
 the user. #>
+
+# Connecting other classes
+. "$PSScriptRoot/Functions/Computer.ps1"
+. "$PSScriptRoot/Functions/Diagnostics.ps1"
+
+$stats = @{
+    battery = 100
+    systemIntegrity = 65
+    repairProgress = 0
+    temperature = 38
+    ramUsage = 30
+    virusLevel = 45
+    entityAwareness = 0
+}
+
 Write-Host "============WELCOME TO A NIGHT TO REPAIR============"
 Start-Sleep -Seconds 1
 Write-Host "You are a technician hired to fix the main computer, this computer at an old motel"
@@ -47,7 +62,49 @@ while($password -ne "1939"){
 }
 
 Write-Host ""
-Write-Host "ACCESS GRANTED - WELCOME"
+Write-Host "ACCESS GRANTED"
 Start-Sleep -Seconds 2
 Clear-Host
 
+
+Write-Host "============================================================="
+Write-Host "                   MOTEL MANAGEMENT SYSTEM                   "
+Write-Host "============================================================="
+Write-Host ""
+Write-Host "WELCOME AUTHORIZED ADMIN"
+Write-Host ""
+Write-Host "SYSTEM STATUS: CRITICAL"
+Write-Host "NETWORK STATUS: UNSTABLE"
+Write-Host "DATABASE STATUS: CORRUPTED"
+Write-Host "SECURITY STATUS: UNKNOWN"
+Write-Host ""
+Write-Host "YOUR OBJECTIVE:"
+Write-Host "Repair this computer by completing the necessary tasks"
+Write-Host ""
+Write-Host "WARNING: Unauthorized system investigations are prohibited"
+Write-Host ""
+
+Write-Host "Here are the initial computer stats"
+checkStats -stats $stats
+Write-Host ""
+
+Write-Host "In order to fix these problems, you must complete your tasks while ensuring the computer stats are safe"
+Start-Sleep -Seconds 2
+Write-Host "Below are your tasks and how to complete them: " 
+Start-Sleep -Seconds 1
+Write-Host "1. Restore the corrupted motel guest database"
+Write-Host "    To do this, navigate through directories using navdir command"
+Write-Host "    To open files, type the open command"
+Write-Host "    To restore the file, you must make a copy of the corrupted file using copy command"
+Write-Host "    Finish by deleting old corrupted file using delete command"
+Start-Sleep -Seconds 5
+Write-Host ""
+
+Write-Host "2. Repair the security system"
+Write-Host ""
+
+Write-Host "3. Fix the network server"
+Write-Host ""
+
+Write-Host "4. Investigate unknown processes"
+Write-Host ""
