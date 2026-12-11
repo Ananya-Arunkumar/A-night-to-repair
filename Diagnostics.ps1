@@ -1,0 +1,39 @@
+. "$PSScriptRoot/Functions/Computer.ps1"
+
+function charge($stats){
+    if($stats.battery -ge 100){
+        Write-Host "Battery is already full"
+    } else {
+        Write-Host "Charging..."
+        $stats.battery = 100
+        Start-Sleep -Seconds 5 
+        Write-Host "Battery Successfully Charged"
+    }
+}
+
+function coolDown($stats) {
+    Write-Host "Reduce workload! End four unnecessary tasks now!"
+    Write-Host ""
+    taskManager
+    Write-Host ""
+    Write-Host "Which 4 tasks are you ending?"
+    $removedTasks = @()
+    while($removedTasks.Count -lt 4){
+        $remove = Read-Host "Enter Task Number: "
+
+        if($remove -notin @(2,3,5,7)){
+            Write-Host "WARNING: Cannot end necessary procedure"
+        } elseif ($remove -in $removedTasks) {
+            Write-Host "Task has already been terminated"
+        } else {
+            $removedTasks += $remove
+            Write-Host "Task $remove successfully terminated"
+            Write-Host "Tasks remaining: $((4-$removedTasks.Count))"
+        }
+    }
+    $stats.temperature = 30
+    $stats.ramUsage = 15
+    
+    Write-Host ""
+    Write-Host "Computer has cooled down"
+}
