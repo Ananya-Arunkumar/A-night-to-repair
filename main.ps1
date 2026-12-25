@@ -19,6 +19,7 @@ $stats = @{
     entityAwareness = 0
 }
 
+
 Write-Host "============WELCOME TO A NIGHT TO REPAIR============"
 Start-Sleep -Seconds 1
 Write-Host "You are a technician hired to fix the main computer, this computer at an old motel"
@@ -87,6 +88,7 @@ Write-Host ""
 Write-Host "Here are the initial computer stats"
 checkStats -stats $stats
 Write-Host ""
+Write-Host "Do not forget these stats; if they get too low, the computer will crash"
 
 Write-Host "In order to fix these problems, you must complete your tasks while ensuring the computer stats are safe"
 Start-Sleep -Seconds 2
@@ -101,10 +103,37 @@ Start-Sleep -Seconds 5
 Write-Host ""
 
 Write-Host "2. Repair the security system"
-Write-Host ""
+Write-Host "    Inspect the security system status"
+Write-Host "    Identify a corrupted security configuration"
+Write-Host "    Locate the relevant configuration file"
+Write-Host "    Repair or replace the configuration"
+Write-Host "    Restart the security system"
+Write-Host "    Verify that the security system is operational"
 
 Write-Host "3. Fix the network server"
 Write-Host ""
 
 Write-Host "4. Investigate unknown processes"
+Write-Host "    "
 Write-Host ""
+
+Write-Host "(1) Restore Corrupted Hotel Database"
+Write-Host "(2) Repair the Security System"
+Write-Host "(3) Fix the Network Server"
+Write-Host "(4) Investigate Unknown Processes"
+Write-Host ""
+Write-Host "Please type 1, 2, 3, or 4"
+$Which_One = Read-Host -Prompt "Which task would you like to finish first?: "
+
+if ($Which_One -eq 1){
+    Task1
+} elseif ($Which_One -eq 2){
+    Task2
+} elseif ($Which_One -eq 3){
+    Task3
+} elseif ($Which_One -eq 4){
+    Task4
+} else {
+    Write-Host "smh dude, I'm voluntelling you again to do task 1"
+    Task1
+}

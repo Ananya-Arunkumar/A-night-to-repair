@@ -21,3 +21,7 @@ function taskManager{
     Write-Host "[7] Spotify - 9% CPU Use"
     Write-Host "[8] CCTV Cameras - 1% CPU Use"
 }
+
+function open(){
+
+}

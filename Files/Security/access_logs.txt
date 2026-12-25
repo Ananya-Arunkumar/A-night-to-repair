@@ -1,0 +1,20 @@
+MOTEL ACCESS LOGS
+
+11/14/2011:
+08:15 AM - Manager logged in 
+09:30 AM - Reception terminal accessed 
+11:45 AM - Security system restarted 
+02:10 PM - Maintenance logged out
+
+11/15/2011:
+12:03 AM - UNKNOWN ACCESS 
+12:04 AM - UNKNOWN ACCESS 
+12:05 AM - UNKNOWN ACCESS
+
+WARNING: Three unauthorized login attempts detected
+
+USER ACCOUNT: UNKNOWN
+ACCESS LOCATION: Room 013
+
+NOTE:
+There is no registered employee assigned to Room 013

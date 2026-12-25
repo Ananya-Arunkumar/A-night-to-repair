@@ -36,4 +36,21 @@ function coolDown($stats) {
     
     Write-Host ""
     Write-Host "Computer has cooled down"
+    $stats.entityAwareness += 5
+}
+
+function Task1{
+    Write-Host ""
+}
+
+function Task2{
+    Write-Host ""
+}
+
+function Task3{
+    Write-Host ""
+}
+
+function Task4{
+    Write-Host ""
 }
