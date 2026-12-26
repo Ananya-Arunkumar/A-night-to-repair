@@ -1,5 +1,20 @@
 . "$PSScriptRoot/Functions/Diagnostics.ps1"
 
+function updateStats($stats){
+if ($stats.battery -le 10){
+        $stats.systemIntegrity -= 10
+        $stats.temperature += 3
+
+    }
+    if($stats.ramUsage -ge 80){
+        $stats.battery -= 10
+        $stats.systemIntegrity -=2
+    }
+    if($stats.virusLevel -ge 80){
+        $stats.systemIntegrity -=50
+        $stats.repairProgress -= 20
+    }
+}
 function checkStats($stats){
     Write-Host ""
     Write-Host "========== SYSTEM DIAGNOSTIC =========="
@@ -8,7 +23,8 @@ function checkStats($stats){
     Write-Host "Repair Progress: $($stats.repairProgress)%"
     Write-Host "Temperature: $($stats.temperature) C"
     Write-Host "RAM Usage: $($stats.ramUsage)%"
-    Write-Host "Virus Level: $($stats.virusLevel)"
+    Write-Host "Virus Level: $($stats.virusLevel)%"
+    updateStats -stats $stats
 }
 
 function taskManager{
@@ -20,4 +36,57 @@ function taskManager{
     Write-Host "[6] Network Server - 2% CPU Use"
     Write-Host "[7] Spotify - 9% CPU Use"
     Write-Host "[8] CCTV Cameras - 1% CPU Use"
+}
+
+function open{
+    param (
+        [string]$FileName,
+        [hashtable]$stats
+    )
+
+    $foundFile = Get-ChildItem -Path ".\Files" -Recurse -File -Filter $FileName | Select-Object -First 1
+
+    if($foundFile){
+        if($foundFile.Name -like "*entity*"){
+            $stats.entityAwareness += 35
+            Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
+        }
+        Get-Content -Path $foundFile.FullName
+    } else {
+        Write-Host "Could not find '$FileName' anywhere inside the files folder" -ForegroundColor Red
+    }
+}
+
+function navdir{
+    Get-ChildItem -Path ".\Files" -Recurse | Select-Object Directory, Name
+}
+
+function wait-PlayerCommand {
+    $playerInput = Read-Host "`n>"
+    Invoke-Expression $playerInput
+}
+
+function copy{
+    param([String]$FileName)
+
+    $file = Get-ChildItem -Path ".\Files" -Recurse -File -Filter $FileName | Select-Object -First 1
+    if($file){
+        $newPath = Join-Path $file.DirectoryName "RESTORED_$($file.Name)"
+        Copy-Item -Path $file.FullName -Destination $newPath
+        Write-Host "Copied $($file.Name) to RESTORED_$($file.Name)" -ForegroundColor Green
+    } else {
+        Write-Host "File $(file.Name) not found." -ForegroundColor Red
+    }
+}
+
+function delete{
+    param([string]$FileName)
+    
+     $file = Get-ChildItem -Path ".\Files" -Recurse -File -Filter $FileName | Select-Object -First 1
+    if ($file) {
+        Remove-Item -Path $file.FullName
+        Write-Host "Deleted $($file.Name)" -ForegroundColor Yellow
+    } else {
+        Write-Host "File '$FileName' not found" -ForegroundColor Red
+    }
 }
