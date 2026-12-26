@@ -40,7 +40,24 @@ function coolDown($stats) {
 }
 
 function Task1{
-    Write-Host ""
+    param(
+        [hashtable]$stats
+    )
+    
+    Write-Host "To begin, use navdir (list directories), open (open files), copy (copy files), or delete (delete files) commands to start"
+    
+    while($true){
+        wait-PlayerCommand
+        
+        $restoredFile = Test-Path ".\Files\Guest_Database\RESTORED_guest_records_CORRUPTED.txt"
+        $corruptedFile = Test-Path ".\Files\Guest_Database\guest_records_CORRUPTED.txt"
+
+        if ($restoredFile -and -not $corruptedFile) {
+            Write-Host "DATABASE RESTORED!" -ForegroundColor Green
+            $stats.repairProgress += 25
+            return $true
+        }
+    }
 }
 
 function Task2{

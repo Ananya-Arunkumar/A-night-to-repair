@@ -123,17 +123,121 @@ Write-Host "(3) Fix the Network Server"
 Write-Host "(4) Investigate Unknown Processes"
 Write-Host ""
 Write-Host "Please type 1, 2, 3, or 4"
-$Which_One = Read-Host -Prompt "Which task would you like to finish first?: "
 
-if ($Which_One -eq 1){
-    Task1
-} elseif ($Which_One -eq 2){
-    Task2
-} elseif ($Which_One -eq 3){
-    Task3
-} elseif ($Which_One -eq 4){
-    Task4
-} else {
-    Write-Host "smh dude, I'm voluntelling you again to do task 1"
-    Task1
+$completedTasks = @()
+
+while ($completedTasks.Count -lt 4) {
+
+    # 1. check for game over conditions before showing menu
+    if ($stats.entityAwareness -ge 100) {
+        Clear-Host
+        Write-Host "=================================================" -ForegroundColor DarkRed
+        Write-Host "   FATAL ERROR: UNAUTHORIZED PRESENCE DETECTED   " -ForegroundColor DarkRed
+        Write-Host "=================================================" -ForegroundColor DarkRed
+        Write-Host "The screen goes pitch black. Behind you, the door to Room 013 clicks open" -ForegroundColor DarkRed
+        Write-Host "GAME OVER - YOU PRIED TOO MUCH." -ForegroundColor DarkRed
+        exit
+    }
+
+    if ($stats.systemIntegrity -le 0 -or $stats.battery -le 0) {
+        Clear-Host 
+        Write-Host "SYSTEM CRASHED. THE MOTEL MAINFRAME IS DEAD"
+        Write-Host "GAME OVER - YOU SHOULD'VE KEPT TRACK OF YOUR STATS"
+        exit
+    }
+
+    #2. display current stats and task menu
+    checkStats -stats $stats
+    Write-Host "`n--- AVAILABLE TASKS ($($completedTasks.Count)/4 Complete) ---" -ForegroundColor Cyan
+    Write-Host "(1) Restore Corrupted Hotel Database $(if (1 -in $completedTasks) {'[DONE]'})"
+    Write-Host "(2) Repair the Security System $(if (2 -in $completedTasks) {'[DONE]'})"
+    Write-Host "(3) Fix the Network Server $(if (3 -in $completedTasks) {'[DONE]'})"
+    Write-Host "(4) Investigate Unknown Processes $(if (4 -in $completedTasks) {'[DONE]'})"
+    Write-Host "(C) Charge Battery | (F) Cool Down System"
+
+    $choice = Read-Host "`nSelect an option"
+
+    switch ($choice.toUpper()) {
+        "1" {
+            if (1 -in $completedTasks) {
+                Write-Host "Task 1 is already complete." -ForegroundColor Yellow
+            }
+            else { 
+                $result = Task1 -stats $stats
+
+                if ($result) {
+                    $completedTasks += 1
+                    Write-Host "Task 1 completed successfully!" -ForegroundColor Green
+                }
+                else {
+                    Write-Host "Task 1 is not finished yet." -ForegroundColor Yellow
+                }
+            }
+        }
+
+
+    "2" {
+            if (2 -in $completedTasks) {
+                Write-Host "Task 2 is already complete." -ForegroundColor Yellow
+            }
+            else { 
+                $result = Task2 -stats $stats
+
+                if ($result) {
+                    $completedTasks += 2
+                    Write-Host "Task 2 completed successfully!" -ForegroundColor Green
+                }
+                else {
+                    Write-Host "Task 2 is not finished yet." -ForegroundColor Yellow
+                }
+            }
+        }
+
+    "3" {
+            if (3 -in $completedTasks) {
+                Write-Host "Task 3 is already complete." -ForegroundColor Yellow
+            }
+            else { 
+                $result = Task3 -stats $stats
+
+                if ($result) {
+                    $completedTasks += 3
+                    Write-Host "Task 3 completed successfully!" -ForegroundColor Green
+                }
+                else {
+                    Write-Host "Task 3 is not finished yet." -ForegroundColor Yellow
+                }
+            }
+        }
+
+    "4" {
+            if (4 -in $completedTasks) {
+                Write-Host "Task 4 is already complete." -ForegroundColor Yellow
+            }
+            else { 
+                $result = Task4 -stats $stats
+
+                if ($result) {
+                    $completedTasks += 4
+                    Write-Host "Task 4 completed successfully!" -ForegroundColor Green
+                }
+                else {
+                    Write-Host "Task 4 is not finished yet." -ForegroundColor Yellow
+                }
+            }
+        }
+        
+        "C" {charge -stats $stats}
+        "F" {coolDown -stats $stats}
+
+        default {
+            Write-Host "Invalid selection, bruh lock in. Type 1, 2, 3, 4, C, or F." -ForegroundColor Red
+        }
+    }
 }
+
+Clear-Host
+Write-Host "=============================================================" -ForegroundColor Green
+Write-Host "   ALL SYSTEMS RESTORED - MOTEL MAINFRAME ONLINE (100%)      " -ForegroundColor Green
+Write-Host "=============================================================" -ForegroundColor Green
+Write-Host "You pack up your tools and leave before sunrise. You survived."

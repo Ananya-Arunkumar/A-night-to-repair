@@ -1,0 +1,17 @@
+[SYSTEM OVERRIDE - ARCHIVED LEDGER: ROOM 013]
+---------------------------------------------------------------------------------------------------
+04/12/1998 - CHECK-IN: "J. Doe" | DURATION: INDEFINITE | STATUS: OCCUPIED
+11/03/2004 - CHECK-IN: "No Name Provided" | DURATION: INDEFINITE | STATUS: OCCUPIED
+09/19/2015 - CHECK-IN: [DATA CORRUPTED] | DURATION: INDEFINITE | STATUS: OCCUPIED
+12/25/2026 - CHECK-IN: [CURRENT TECHNICIAN] | DURATION: PENDING | STATUS: WATCHING
+
+NOTES FROM NIGHT CLERK (02:14 AM):
+Room 013 has been booked out at 100% capacity since the motel opened in 1984.
+No one has ever checked out. Housekeeping refuses to enter.
+Everytime I try to delete the reservation from the terminal, the screen flickers
+and the room key goes missing from the pegboard.
+
+LAST NIGHT I LOOKED THROUGH THE KEYHOLE. THERE IS NO BED IN ROOM 013.
+JUST SERVER RACKS AND SOMETHING BREATHING IN THE DARK.
+STOP DIGGING IN THESE FILES. IT KNOWS YOU ARE IN THE TERMINAL.
+---------------------------------------------------------------------------------------------------
