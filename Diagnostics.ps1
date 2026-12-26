@@ -36,4 +36,38 @@ function coolDown($stats) {
     
     Write-Host ""
     Write-Host "Computer has cooled down"
+    $stats.entityAwareness += 5
+}
+
+function Task1{
+    Write-Host "To begin, use navdir (list directories), open (open files), copy (copy files), or delete (delete files) commands to start"
+    
+    $taskComplete = $false
+    while(-not $taskComplete){
+        wait-PlayerCommand
+        
+        $restoredFile = Test-Path ".\Files\Guest_Database\RESTORED_guest_records_CORRUPTED.txt"
+        $corruptedFile = Test-Path ".\Files\Guest_Database\guest_records_CORRUPTED.txt"
+
+        if ($restoredFile -and -not $corruptedFile) {
+            Write-Host "DATABASE RESTORED!" -ForegroundColor Green
+            $stats.repairProgress += 25
+            return $true
+        }
+        
+    return $false
+    }
+    
+}
+
+function Task2{
+    Write-Host ""
+}
+
+function Task3{
+    Write-Host ""
+}
+
+function Task4{
+    Write-Host ""
 }
