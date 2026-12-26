@@ -1,0 +1,36 @@
+MOTEL SECURITY CAMERA SYSTEM
+
+CAMERA STATUS:
+
+GENERAL:
+Camera 1 (Reception): ONLINE
+Camera 2 (Parking Lot): ONLINE
+Camera 3 (Hallway 1): OFFLINE
+Camera 4 (Room 013): DISCONNECTED
+Camera 5 (Basement): ONLINE 
+
+FIRST FLOOR:
+Camera 6 (Hallway 2): ONLINE
+Camera 7 (Room 101): ONLINE
+Camera 8 (Room 102): ONLINE
+Camera 9 (Room 103): ONLINE
+Camera 10 (Room 104): ONLINE
+Camera 11 (Room 105): ONLINE
+Camera 12 (Room 106): ONLINE 
+
+SECOND FLOOR:
+Camera 13 (Hallway 3): ONLINE
+Camera 14 (Room 201): ONLINE
+Camera 15 (Room 202): ONLINE
+Camera 16 (Room 203): ONLINE
+Camera 17 (Room 204): ONLINE
+Camera 18 (Room 205): ONLINE
+Camera 19 (Room 206): ONLINE
+
+SYSTEM WARNING: Camera 4 has been transmitting footage despite being disconnected
+
+Last maintenance check: 10/10/2011
+
+NOTE FROM MAINTENANCE:
+We have tried restarting the cameras multiple times. Camera 4 keeps turning itself back on.
+Recommend further investigation.
