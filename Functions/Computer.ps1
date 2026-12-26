@@ -76,8 +76,9 @@ function copy{
         } else {
         Copy-Item -Path $file.FullName -Destination $newPath
         Write-Host "Copied $($file.Name) to RESTORED_$($file.Name)" -ForegroundColor Green
-    } 
+       } 
     }
+}
 
 function delete{
     param([string]$FileName)
