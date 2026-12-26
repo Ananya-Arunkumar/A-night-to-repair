@@ -1,0 +1,14 @@
+GUEST DATABASE BACKUP:
+
+
+10/21/2011 - John Miller
+10/21/2011 - Harry Potter
+11/2/2011 - Tony Stark
+11/13/2011 - Katniss Everdeen
+11/15/2011 - UNKOWN
+11/15/2011 - UNKOWN
+11/15/2011 - UNKOWN
+
+DATABASE WARNING: Several guest records appear to be duplicated. Some entries cannot be identified.
+
+Last database update: 11/15/2011
