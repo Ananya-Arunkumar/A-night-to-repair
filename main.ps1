@@ -59,7 +59,7 @@ while($password -ne "1939"){
     Write-Host "Sorry, that's not right"
     Write-Host "HINT: What year was Alan Turing's Bombe invented?"
     Write-Host ""
-    $password = Read-Host "PLEASE ENTER YOUR PASSWORD: "
+    $password = Read-Host "PLEASE ENTER YOUR PASSWORD: " -MaskInput
 }
 
 Write-Host ""
