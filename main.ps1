@@ -97,7 +97,7 @@ Start-Sleep -Seconds 1
 Write-Host "1. Restore the corrupted motel guest database"
 Write-Host "    To do this, navigate through directories using navdir command"
 Write-Host "    To open files, type the open command"
-Write-Host "    To restore the file, you must make a copy of the corrupted file using copy command"
+Write-Host "    To restore the file, you must make a copy of the corrupted file using copyfile command"
 Write-Host "    Finish by deleting old corrupted file using delete command"
 Start-Sleep -Seconds 5
 Write-Host ""

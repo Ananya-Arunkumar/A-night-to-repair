@@ -62,10 +62,34 @@ function navdir{
 
 function wait-PlayerCommand {
     $playerInput = Read-Host "`n>"
-    Invoke-Expression $playerInput
+    $parts = $playerInput -split " ",2
+
+    $command = $parts[0]
+    $argument = if ($parts.Count -gt 1) { $parts[1] } else { "" }
+
+    switch ($command.toLower()){
+        "navdir" {
+            navdir
+        }
+
+        "open" {
+            open -FileName $argument
+        }
+
+        "copy" {
+            copyfile -FileName $argument
+        }
+
+        "delete" {
+            delete -FileName $argument
+        }
+        default {
+            Write-Host "Unknown command, try navdir, open, copy, or delete." -ForegroundColor Red
+        }
+    }
 }
 
-function copy{
+function copyfile{
     param([String]$FileName)
 
     $file = Get-ChildItem -Path ".\Files" -Recurse -File -Filter $FileName | Select-Object -First 1
@@ -89,5 +113,31 @@ function delete{
         Write-Host "Deleted $($file.Name)" -ForegroundColor Yellow
     } else {
         Write-Host "File '$FileName' not found" -ForegroundColor Red
+    }
+}
+
+function repairCamera {
+    param(
+        [int]$cameraNumber,
+        [hashtable]$stats
+    )
+
+    if ($cameraNumber -eq 3) {
+        Write-Host "Restoring Camera 3..."
+        Start-Sleep -Seconds 2
+        Write-Host "Camera 3 successfully restored" -ForegroundColor Green
+
+        $script:camera3fixed = $true
+    }
+
+    elseif ($cameraNumber -eq 4) {
+        Write-Host "ERROR: Camera 4 cannot be restored normally."
+        Write-Host "Unknown connection detected." -ForegroundColor Red
+
+        $stats.entityAwareness += 20
+    }
+
+    else {
+        Write-Host "Invalid camera number."
     }
 }

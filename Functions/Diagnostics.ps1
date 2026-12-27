@@ -44,7 +44,17 @@ function Task1{
         [hashtable]$stats
     )
     
-    Write-Host "To begin, use navdir (list directories), open (open files), copy (copy files), or delete (delete files) commands to start"
+    Write-Host ""
+    Write-Host "========== DATABASE RECOVERY ==========" -ForegroundColor Cyan
+    Write-Host "The guest database is corrupted."
+    Write-Host "Your objective is to restore a working copy."
+    Write-Host ""
+    Write-Host "Available commands: "
+    Write-Host "navdir"
+    Write-Host "open <filename>"
+    Write-Host "copy <filename>"
+    Write-Host "delete <filename>"
+
     
     while($true){
         wait-PlayerCommand
@@ -55,13 +65,35 @@ function Task1{
         if ($restoredFile -and -not $corruptedFile) {
             Write-Host "DATABASE RESTORED!" -ForegroundColor Green
             $stats.repairProgress += 25
+            Start-Sleep -Seconds 2
             return $true
         }
     }
 }
 
 function Task2{
-    Write-Host ""
+    param(
+        [hashtable]$stats
+    )
+
+    $script:camera3fixed = $false
+    $script:securityRestarted = $false
+
+    Write-Host "========== SECURITY SYSTEM REPAIR =========="
+    Write-Host "The motel security system is malfunctioning."
+    Write-Host "Inspect the system and restore its functionality."
+
+    while ($true) {
+        wait-PlayerCommand -stats $stats
+
+        if($script:camera3Fixed -and $script:securityRestarted){
+            Write-Host "SECURITY SYSTEM RESTORED!" -ForegroundColor Green
+
+            $stats.repairProgress += 25
+
+            return $true
+        }
+    }
 }
 
 function Task3{
