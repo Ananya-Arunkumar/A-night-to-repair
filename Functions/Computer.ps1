@@ -48,7 +48,7 @@ function open{
 
     if($foundFile){
         if($foundFile.Name -like "*entity*"){
-            $stats.entityAwareness += 35
+            $stats.entityAwareness += 25
             Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
         }
         Get-Content -Path $foundFile.FullName
@@ -98,6 +98,22 @@ function wait-PlayerCommand {
 
         "restartSecurity" {
             restartSecurity
+        }
+
+        "ping gateway" {
+            pingGateway
+        }
+
+        "check network" {
+            checkNetwork
+        }
+
+        "configure network" {
+            configureNetwork
+        }
+
+        "restart server" {
+            restartServer
         }
         default {
             Write-Host "Unknown command, try navdir, open, copy, or delete." -ForegroundColor Red
@@ -248,4 +264,126 @@ function restartSecurity {
     Write-Host "Security system successfully restarted!" -ForegroundColor Green
 
     $script:securityRestarted = $true
+}
+
+function pingGateway{
+    Write-Host "Pinging motel gateway..."
+    Write-Host ""
+    if($script:networkFixed){
+        Write-Host "RESPONSE: ACTIVE"
+        Write-Host "PACKETS LOST: 0%"
+    } else {
+        Write-Host "RESPONSE: FAILED"
+        Write-Host "PACKETS LOST: 100%"
+    }
+    return
+}
+
+function checkNetwork{
+    Write-Host "========== NETWORK DIAGNOSTICS =========="
+    Write-Host ""
+    
+    Write-Host "Main Server: ONLINE"
+    if($script:networkFixed){
+        if($script:unknownDeviceRemoved){
+            Write-Host "Gues WiFi: ONLINE"
+            Write-Host "Reception Terminal: ONLINE"
+            Write-Host ""
+
+            Write-Host "Gateway Status: CONNECTED"
+            Write-Host "IP Configuration: VALID"
+            Write-Host "DNS Configuration: VALID"
+            Write-Host ""
+
+            Write-Host "NETWORK STATUS: OPERATIONAL"
+            Write-Host ""
+
+            Write-Host "All network components are functioning normally"
+            Write-Host "No further repairs required"
+            Write-Host ""
+        } else {
+            Write-Host "Gues WiFi: ONLINE"
+            Write-Host "Reception Terminal: ONLINE"
+            Write-Host ""
+
+            Write-Host "Gateway Status: CONNECTED"
+            Write-Host "IP Configuration: VALID"
+            Write-Host "DNS Configuration: VALID"
+            Write-Host ""
+
+            Write-Host "NETWORK STATUS: OPERATIONAL"
+            Write-Host ""
+
+            Write-Host "All network components are functioning normally"
+            Write-Host "No further repairs required"
+            Write-Host ""
+
+            Write-Host "WARNING: An unknown device is still connected to the network."
+            Write-Host "Connection status: ACTIVE"
+        }
+    } else {
+        Write-Host "Gues WiFi: OFFLINE"
+        Write-Host "Reception Terminal: ONLINE"
+        Write-Host ""
+
+        Write-Host "Gateway Status: ERROR"
+        Write-Host "IP Configuration: INVALID"
+        Write-Host "DNS Configuration: VALID"
+        Write-Host ""
+
+        Write-Host "ERROR: Gateway address is corrupted"
+        Write-Host ""
+        Write-Host "Further inspection required."
+    }
+}
+
+function configureNetwork {
+    Write-Host "========== NETWORK CONFIGURATION =========="
+    Write-Host ""
+
+    $gatewayAddress = Read-Host "Enter the correct gateway address"
+
+    if($gatewayAddress -eq "192.168.1.1"){
+        Write-Host "Gateway address successfully restored."
+        Write-Host "Network configuration updated."
+        $script:networkFixed = $true
+        return
+    } else {
+        Write-Host "ERROR: Invalid gateway address."
+        Write-Host "Please try again."
+        return
+    }
+}
+
+function restartServer {
+    Write-Host "Restarting motel network server..."
+    Write-Host ""
+    Start-Sleep -Seconds 2
+
+    Write-Host "Applying configuration..."
+    Write-Host "Establishing gateway connection..."
+    Write-Host "Testing guest WiFi..."
+
+    if(-not $script:networkFixed){
+        Write-Host "Guest WiFi: OFFLINE"
+        Write-Host "Reception Terminal: OFFLINE"
+        Write-Host "Security Connection: UNSTABLE"
+        Write-Host ""
+
+        Write-Host "NETWORK CORRUPTED. PLEASE RESTORE"
+    } elseif ($script:networkFixed -and -not $script:unknownDeviceRemoved) {
+        Write-Host "Guest WiFi: ONLINE"
+        Write-Host "Reception Terminal: ONLINE"
+        Write-Host "Security Connection: UNSTABLE"
+        Write-Host ""
+
+        Write-Host "NETWORK SUCCESSFULLY RESTORED."
+    } else {
+        Write-Host "Guest WiFi: ONLINE"
+        Write-Host "Reception Terminal: ONLINE"
+        Write-Host "Security Connection: STABLE"
+        Write-Host ""
+
+        Write-Host "NETWORK SUCCESSFULLY RESTORED."
+    }
 }

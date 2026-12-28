@@ -115,7 +115,15 @@ Write-Host ""
 Write-Host "WARNING: Do not attempt to reconnect unknown devices or investigate suspicious connections without considering the consequences."
 
 Write-Host "3. Fix the network server"
-Write-Host ""
+Write-Host "    The motel's guest WiFi has gone offline, and the"
+Write-Host "    security connection is experiencing instability."
+Write-Host "    To restore network:"
+Write-Host "    - Use navdir and open <filename> to gather information from files in the Network subfolder"
+Write-Host "    - Use ping gateway to test network connection"
+Write-Host "    - Use check network to get a network diagnostic"
+Write-Host "    - Use configure network to configure new network"
+Write-Host "    - Use restart server to restart server and ensure everything is synced up"
+
 
 Write-Host "4. Investigate unknown processes"
 Write-Host "    "

@@ -83,6 +83,12 @@ function Task2{
     Write-Host "========== SECURITY SYSTEM REPAIR =========="
     Write-Host "The motel security system is malfunctioning."
     Write-Host "Inspect the system and restore its functionality."
+    Write-Host "Available commands: "
+    Write-Host "navdir"
+    Write-Host "open <filename>"
+    Write-Host "repairCamera <cameraNumber>"
+    Write-Host "investigate <cameraNumber>"
+    Write-Host "restartSecurity"
 
     while ($true) {
         wait-PlayerCommand -stats $stats
@@ -111,7 +117,48 @@ function Task2{
 }
 
 function Task3{
-    Write-Host ""
+    param(
+        [hashtable]$stats
+    )
+
+    $script:networkFixed = $false
+    $script:unknownDeviceRemoved = $false
+    $script:serverRestarted = $false
+
+    Write-Host "========== NETWORK CONFIGURATION REPAIR =========="
+    Write-Host "The motel network is corrupted."
+    Write-Host "Inspect the system and restore its functionality."
+    Write-Host "Available commands: "
+    Write-Host "ping gateway"
+    Write-Host "check network"
+    Write-Host "configure network"
+    Write-Host "restart server"
+
+    while ($true) {
+        wait-PlayerCommand -stats $stats
+        if ($stats.entityAwareness -ge 100){
+            Write-Host ""
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "         UNKNOWN ENTITY DETECTED        " -ForegroundColor Red
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "The screen begins to flicker..."
+            Start-Sleep -Seconds 2
+            Write-Host "The computer is no longer responding."
+            Start-Sleep -Seconds 2
+            Write-Host "GAME OVER" -ForegroundColor Red
+
+            return $false
+        }
+
+        if($script:networkFixed -and $script:serverRestarted -and $script:unknownDeviceRemoved){
+            Write-Host "NETWORK SYSTEM CONFIGURED SUCCESSFULLY!" -ForegroundColor Green
+
+            $stats.repairProgress += 25
+
+            return $true
+        }
+    }
+
 }
 
 function Task4{
