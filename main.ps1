@@ -104,13 +104,13 @@ Write-Host ""
 
 Write-Host "2. Repair the security system"
 Write-Host "    The motel's security system has reported two malfunctioning cameras:"
-Write-Host "    Camera 3 is offline, and Camera 4 has been disconnected. "
+Write-Host "    One camera is offline, and the other has been disconnected. "
 Write-Host "    To restore the security system:"
 Write-Host "    - Use navdir to navigate through the directories and locate the security system files"
 Write-Host "    - Use open <filename> to inspect the camera diagnostic reports and identify the problems. Camera 3 requires a manual repair. "
-Write-Host "    - Once you have identified the issue, use repairCamera to restore it. "
-Write-Host "    - Investigate Camera 4's connection status carefully. Its disconnection may not be accidental."
-Write-Host "    - Once Camera 3 has been restored, verify that the security system is operational. "
+Write-Host "    - Once you have identified the issue, use repairCamera <cameraNumber> to restore it. "
+Write-Host "    - Investigate the disconnected connection status carefully using investigate <cameraNumber>. It may not be accidental."
+Write-Host "    - Once the offline camera has been restored, verify that the security system is operational. "
 Write-Host ""
 Write-Host "WARNING: Do not attempt to reconnect unknown devices or investigate suspicious connections without considering the consequences."
 
@@ -187,7 +187,10 @@ while ($completedTasks.Count -lt 4) {
             else { 
                 $result = Task2 -stats $stats
 
-                if ($result) {
+                if ($stats.entityAwareness -ge 100){
+                    exit
+                }
+                elseif ($result) {
                     $completedTasks += 2
                     Write-Host "Task 2 completed successfully!" -ForegroundColor Green
                 }

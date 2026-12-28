@@ -40,14 +40,15 @@ function taskManager{
 
 function open{
     param (
-        [string]$FileName
+        [string]$FileName,
+        [hashtable]$stats
     )
 
     $foundFile = Get-ChildItem -Path ".\Files" -Recurse -File -Filter $FileName | Select-Object -First 1
 
     if($foundFile){
         if($foundFile.Name -like "*entity*"){
-            $script:stats.entityAwareness += 35
+            $stats.entityAwareness += 35
             Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
         }
         Get-Content -Path $foundFile.FullName
@@ -61,6 +62,9 @@ function navdir{
 }
 
 function wait-PlayerCommand {
+    param(
+        [hashtable]$stats
+    )
     $playerInput = Read-Host "`n>"
     $parts = $playerInput -split " ",2
 
@@ -73,7 +77,7 @@ function wait-PlayerCommand {
         }
 
         "open" {
-            open -FileName $argument
+            open -FileName $argument -stats $stats
         }
 
         "copy" {
@@ -82,6 +86,18 @@ function wait-PlayerCommand {
 
         "delete" {
             delete -FileName $argument
+        }
+
+        "repairCamera" {
+            repairCamera -cameraNumber $argument -stats $stats
+        }
+
+        "investigate" {
+            investigate -cameraNumber $argument -stats $stats
+        }
+
+        "restartSecurity" {
+            restartSecurity
         }
         default {
             Write-Host "Unknown command, try navdir, open, copy, or delete." -ForegroundColor Red
@@ -123,21 +139,113 @@ function repairCamera {
     )
 
     if ($cameraNumber -eq 3) {
+
+        if ($script:camera3Fixed){
+            Write-Host "Camera 3 is already fixed."
+            return
+        }
         Write-Host "Restoring Camera 3..."
         Start-Sleep -Seconds 2
         Write-Host "Camera 3 successfully restored" -ForegroundColor Green
 
-        $script:camera3fixed = $true
+        $script:camera3Fixed = $true
     }
 
     elseif ($cameraNumber -eq 4) {
         Write-Host "ERROR: Camera 4 cannot be restored normally."
         Write-Host "Unknown connection detected." -ForegroundColor Red
 
-        $stats.entityAwareness += 20
+        $repairCam4 = Read-Host "Try to repair camera 4 anyway? (y/n)"
+        if($repairCam4.toLower() -eq "y"){
+            Write-Host "Repairing camera 4..."
+            Start-Sleep -Seconds 2
+            Write-Host "Unauthorized access detected..."
+            Start-Sleep -Seconds 2
+            Write-Host "Terminating request..."
+            Start-Sleep -Seconds 2
+            Write-Host "UNABLE TO RESTORE CAMERA 4."
+            $stats.entityAwareness += 20
+        } else {
+            Write-Host "Camera 4 shall remain disconnected until further investigation."
+        }
     }
 
     else {
         Write-Host "Invalid camera number."
     }
+}
+
+function investigate {
+    param(
+        [int] $cameraNumber,
+        [hashtable] $stats
+    )
+
+    if ($cameraNumber -eq 4) {
+        if ($script:camera4Safe){
+            Write-Host "Camera 4 has already been investigated" -ForegroundColor Yellow
+            return
+        }
+
+        Write-Host "Checking Camera 4 configuration..."
+        Start-Sleep -Seconds 3
+
+        Write-Host " "
+        Write-Host "CAMERA 4 DIAGNOSTICS" -ForegroundColor Cyan
+        Write-Host "Camera 4 has been disconnected by unknown user."
+        Write-Host "Last Updated: 11/13/2015"
+
+        Write-Host ""
+        Write-Host "WARNING: Unknown device detected in connection history."
+        Write-Host "It is safer to leave camera 4 disconnected."
+
+        $connectCam4 = Read-Host "Would you like to connect Camera 4 anyway? (y/n)"
+        if($connectCam4.toLower() -eq "y"){
+            Write-Host "Connecting Camera 4..."
+            Start-Sleep -Seconds 2
+
+            Write-Host "Camera 4 connected."
+            $stats.entityAwareness = 100
+            return
+        } else {
+            Write-Host "Camera 4 left disconnected by admin"
+            $script:camera4Safe = $true
+            
+            Write-Host ""
+            Write-Host "Camera 4 investigation completed." -ForegroundColor Green
+        }
+
+    } else {
+        Write-Host "There is nothing suspicious about that camera."
+    }
+}
+
+function restartSecurity {
+    if ($script:securityRestarted){
+        Write-Host "Security system already operational." -ForegroundColor Yellow
+        return
+    }
+    
+    if (-not $script:camera3Fixed) {
+        Write-Host "ERROR: Camera 3 is still offline." -ForegroundColor Red
+        Write-Host "Please fix Camera 3 before moving further." -ForegroundColor Yellow
+        return
+    }
+
+    if (-not $script:camera4Safe) {
+        Write-Host "ERROR: Camera 4 connection status unresolved. " -ForegroundColor Red
+        Write-Host "Please use investigate <cameraNumber> to deal with camera 4 first"
+        return
+    }
+
+    Write-Host "Security system restarting..."
+    Start-Sleep -Seconds 2
+
+    Write-Host "Checking camera connections..."
+    Start-Sleep -Seconds 2
+
+    Write-Host "All available cameras operational!"
+    Write-Host "Security system successfully restarted!" -ForegroundColor Green
+
+    $script:securityRestarted = $true
 }

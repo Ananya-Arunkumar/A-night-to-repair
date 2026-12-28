@@ -57,7 +57,7 @@ function Task1{
 
     
     while($true){
-        wait-PlayerCommand
+        wait-PlayerCommand -stats $stats
         
         $restoredFile = Test-Path ".\Files\Guest_Database\RESTORED_guest_records_CORRUPTED.txt"
         $corruptedFile = Test-Path ".\Files\Guest_Database\guest_records_CORRUPTED.txt"
@@ -76,8 +76,9 @@ function Task2{
         [hashtable]$stats
     )
 
-    $script:camera3fixed = $false
+    $script:camera3Fixed = $false
     $script:securityRestarted = $false
+    $script:camera4Safe = $false
 
     Write-Host "========== SECURITY SYSTEM REPAIR =========="
     Write-Host "The motel security system is malfunctioning."
@@ -85,8 +86,21 @@ function Task2{
 
     while ($true) {
         wait-PlayerCommand -stats $stats
+        if ($stats.entityAwareness -ge 100){
+            Write-Host ""
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "         UNKNOWN ENTITY DETECTED        " -ForegroundColor Red
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "The screen begins to flicker..."
+            Start-Sleep -Seconds 2
+            Write-Host "The computer is no longer responding."
+            Start-Sleep -Seconds 2
+            Write-Host "GAME OVER" -ForegroundColor Red
 
-        if($script:camera3Fixed -and $script:securityRestarted){
+            return $false
+        }
+
+        if($script:camera3Fixed -and $script:securityRestarted -and $script:camera4Safe){
             Write-Host "SECURITY SYSTEM RESTORED!" -ForegroundColor Green
 
             $stats.repairProgress += 25
