@@ -1,0 +1,7 @@
+========== NETWORK BACKUP ==========
+
+Previous Gateway Address: 192.168.1.1
+Previous DNS Address: 8.8.8.8
+
+Configuration Status: VALID 
+Last Backup: 10/12/2011

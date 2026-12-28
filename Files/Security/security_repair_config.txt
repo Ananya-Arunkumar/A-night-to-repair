@@ -1,0 +1,15 @@
+MOTEL SECURITY CONFIGURATION
+
+Camera 3:
+Connection: DISABLED
+Required: ENABLED
+
+Camera 4:
+Connection: DISCONNECTED
+Required: DISCONNECTED
+
+Security Logs:
+Status: ACTIVE
+
+Access Control:
+Status: ENABLED
