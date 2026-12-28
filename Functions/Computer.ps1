@@ -100,20 +100,24 @@ function wait-PlayerCommand {
             restartSecurity
         }
 
-        "ping gateway" {
+        "pingGateway" {
             pingGateway
         }
 
-        "check network" {
+        "checkNetwork" {
             checkNetwork
         }
 
-        "configure network" {
+        "configureNetwork" {
             configureNetwork
         }
 
-        "restart server" {
+        "restartServer" {
             restartServer
+        }
+
+        "disconnectDevice" {
+            disconnectDevice
         }
         default {
             Write-Host "Unknown command, try navdir, open, copy, or delete." -ForegroundColor Red
@@ -286,7 +290,7 @@ function checkNetwork{
     Write-Host "Main Server: ONLINE"
     if($script:networkFixed){
         if($script:unknownDeviceRemoved){
-            Write-Host "Gues WiFi: ONLINE"
+            Write-Host "Guest WiFi: ONLINE"
             Write-Host "Reception Terminal: ONLINE"
             Write-Host ""
 
@@ -302,7 +306,7 @@ function checkNetwork{
             Write-Host "No further repairs required"
             Write-Host ""
         } else {
-            Write-Host "Gues WiFi: ONLINE"
+            Write-Host "Guest WiFi: ONLINE"
             Write-Host "Reception Terminal: ONLINE"
             Write-Host ""
 
@@ -322,7 +326,7 @@ function checkNetwork{
             Write-Host "Connection status: ACTIVE"
         }
     } else {
-        Write-Host "Gues WiFi: OFFLINE"
+        Write-Host "Guest WiFi: OFFLINE"
         Write-Host "Reception Terminal: ONLINE"
         Write-Host ""
 
@@ -378,6 +382,7 @@ function restartServer {
         Write-Host ""
 
         Write-Host "NETWORK SUCCESSFULLY RESTORED."
+        $script:serverRestarted = $true
     } else {
         Write-Host "Guest WiFi: ONLINE"
         Write-Host "Reception Terminal: ONLINE"
@@ -385,5 +390,40 @@ function restartServer {
         Write-Host ""
 
         Write-Host "NETWORK SUCCESSFULLY RESTORED."
+        $script:serverRestarted = $true
     }
+}
+
+function disconnectDevice {
+    if(-not $script:networkFixed){
+        Write-Host "ERROR: Network configuration is invalid." -ForegroundColor Red
+        Write-Host "Restore the gateway before disconnecting any devices."
+        return
+    }
+
+    Write-Host "Checking for unknown devices..."
+    Start-Sleep -Seconds 2
+    if($script:unknownDeviceRemoved) {
+        Write-Host "No unknown devices detected."
+        return
+    }
+
+    Write-Host "One unknown device detected..."
+    Start-Sleep -Seconds 2
+
+    Write-Host "Unknown device identified."
+    Write-Host "Device Location: UNKNOWN"
+
+    Write-Host ""
+    Start-Sleep -Seconds 2
+
+    Write-Host "Disconnecting device..."
+    Start-Sleep -Seconds 2
+
+    $script:unknownDeviceRemoved = $true
+    Write-Host ""
+
+    Write-Host "Unknown device successfully disconnected." -ForegroundColor Green
+
+
 }

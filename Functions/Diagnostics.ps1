@@ -52,7 +52,7 @@ function Task1{
     Write-Host "Available commands: "
     Write-Host "navdir"
     Write-Host "open <filename>"
-    Write-Host "copy <filename>"
+    Write-Host "copyfile <filename>"
     Write-Host "delete <filename>"
 
     
@@ -129,10 +129,11 @@ function Task3{
     Write-Host "The motel network is corrupted."
     Write-Host "Inspect the system and restore its functionality."
     Write-Host "Available commands: "
-    Write-Host "ping gateway"
-    Write-Host "check network"
-    Write-Host "configure network"
-    Write-Host "restart server"
+    Write-Host "pingGateway"
+    Write-Host "checkNetwork"
+    Write-Host "configureNetwork"
+    Write-Host "restartServer"
+    Write-Host "disconnectDevice"
 
     while ($true) {
         wait-PlayerCommand -stats $stats
