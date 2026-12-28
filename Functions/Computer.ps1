@@ -48,7 +48,7 @@ function open{
 
     if($foundFile){
         if($foundFile.Name -like "*entity*"){
-            $stats.entityAwareness += 35
+            $stats.entityAwareness += 25
             Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
         }
         Get-Content -Path $foundFile.FullName
@@ -62,20 +62,81 @@ function navdir{
 }
 
 function wait-PlayerCommand {
+    param(
+        [hashtable]$stats
+    )
     $playerInput = Read-Host "`n>"
-    Invoke-Expression $playerInput
+    $parts = $playerInput -split " ",2
+
+    $command = $parts[0]
+    $argument = if ($parts.Count -gt 1) { $parts[1] } else { "" }
+
+    switch ($command.toLower()){
+        "navdir" {
+            navdir
+        }
+
+        "open" {
+            open -FileName $argument -stats $stats
+        }
+
+        "copy" {
+            copyfile -FileName $argument
+        }
+
+        "delete" {
+            delete -FileName $argument
+        }
+
+        "repairCamera" {
+            repairCamera -cameraNumber $argument -stats $stats
+        }
+
+        "investigate" {
+            investigate -cameraNumber $argument -stats $stats
+        }
+
+        "restartSecurity" {
+            restartSecurity
+        }
+
+        "pingGateway" {
+            pingGateway
+        }
+
+        "checkNetwork" {
+            checkNetwork
+        }
+
+        "configureNetwork" {
+            configureNetwork
+        }
+
+        "restartServer" {
+            restartServer
+        }
+
+        "disconnectDevice" {
+            disconnectDevice
+        }
+        default {
+            Write-Host "Unknown command, try navdir, open, copy, or delete." -ForegroundColor Red
+        }
+    }
 }
 
-function copy{
+function copyfile{
     param([String]$FileName)
 
     $file = Get-ChildItem -Path ".\Files" -Recurse -File -Filter $FileName | Select-Object -First 1
     if($file){
         $newPath = Join-Path $file.DirectoryName "RESTORED_$($file.Name)"
+        if(Test-Path $newPath){
+            Write-Host "Restored Copy already exists!"
+        } else {
         Copy-Item -Path $file.FullName -Destination $newPath
         Write-Host "Copied $($file.Name) to RESTORED_$($file.Name)" -ForegroundColor Green
-    } else {
-        Write-Host "File $(file.Name) not found." -ForegroundColor Red
+       } 
     }
 }
 
@@ -89,4 +150,280 @@ function delete{
     } else {
         Write-Host "File '$FileName' not found" -ForegroundColor Red
     }
+}
+
+function repairCamera {
+    param(
+        [int]$cameraNumber,
+        [hashtable]$stats
+    )
+
+    if ($cameraNumber -eq 3) {
+
+        if ($script:camera3Fixed){
+            Write-Host "Camera 3 is already fixed."
+            return
+        }
+        Write-Host "Restoring Camera 3..."
+        Start-Sleep -Seconds 2
+        Write-Host "Camera 3 successfully restored" -ForegroundColor Green
+
+        $script:camera3Fixed = $true
+    }
+
+    elseif ($cameraNumber -eq 4) {
+        Write-Host "ERROR: Camera 4 cannot be restored normally."
+        Write-Host "Unknown connection detected." -ForegroundColor Red
+
+        $repairCam4 = Read-Host "Try to repair camera 4 anyway? (y/n)"
+        if($repairCam4.toLower() -eq "y"){
+            Write-Host "Repairing camera 4..."
+            Start-Sleep -Seconds 2
+            Write-Host "Unauthorized access detected..."
+            Start-Sleep -Seconds 2
+            Write-Host "Terminating request..."
+            Start-Sleep -Seconds 2
+            Write-Host "UNABLE TO RESTORE CAMERA 4."
+            $stats.entityAwareness += 20
+        } else {
+            Write-Host "Camera 4 shall remain disconnected until further investigation."
+        }
+    }
+
+    else {
+        Write-Host "Invalid camera number."
+    }
+}
+
+function investigate {
+    param(
+        [int] $cameraNumber,
+        [hashtable] $stats
+    )
+
+    if ($cameraNumber -eq 4) {
+        if ($script:camera4Safe){
+            Write-Host "Camera 4 has already been investigated" -ForegroundColor Yellow
+            return
+        }
+
+        Write-Host "Checking Camera 4 configuration..."
+        Start-Sleep -Seconds 3
+
+        Write-Host " "
+        Write-Host "CAMERA 4 DIAGNOSTICS" -ForegroundColor Cyan
+        Write-Host "Camera 4 has been disconnected by unknown user."
+        Write-Host "Last Updated: 11/13/2015"
+
+        Write-Host ""
+        Write-Host "WARNING: Unknown device detected in connection history."
+        Write-Host "It is safer to leave camera 4 disconnected."
+
+        $connectCam4 = Read-Host "Would you like to connect Camera 4 anyway? (y/n)"
+        if($connectCam4.toLower() -eq "y"){
+            Write-Host "Connecting Camera 4..."
+            Start-Sleep -Seconds 2
+
+            Write-Host "Camera 4 connected."
+            $stats.entityAwareness = 100
+            return
+        } else {
+            Write-Host "Camera 4 left disconnected by admin"
+            $script:camera4Safe = $true
+            
+            Write-Host ""
+            Write-Host "Camera 4 investigation completed." -ForegroundColor Green
+        }
+
+    } else {
+        Write-Host "There is nothing suspicious about that camera."
+    }
+}
+
+function restartSecurity {
+    if ($script:securityRestarted){
+        Write-Host "Security system already operational." -ForegroundColor Yellow
+        return
+    }
+    
+    if (-not $script:camera3Fixed) {
+        Write-Host "ERROR: Camera 3 is still offline." -ForegroundColor Red
+        Write-Host "Please fix Camera 3 before moving further." -ForegroundColor Yellow
+        return
+    }
+
+    if (-not $script:camera4Safe) {
+        Write-Host "ERROR: Camera 4 connection status unresolved. " -ForegroundColor Red
+        Write-Host "Please use investigate <cameraNumber> to deal with camera 4 first"
+        return
+    }
+
+    Write-Host "Security system restarting..."
+    Start-Sleep -Seconds 2
+
+    Write-Host "Checking camera connections..."
+    Start-Sleep -Seconds 2
+
+    Write-Host "All available cameras operational!"
+    Write-Host "Security system successfully restarted!" -ForegroundColor Green
+
+    $script:securityRestarted = $true
+}
+
+function pingGateway{
+    Write-Host "Pinging motel gateway..."
+    Write-Host ""
+    if($script:networkFixed){
+        Write-Host "RESPONSE: ACTIVE"
+        Write-Host "PACKETS LOST: 0%"
+    } else {
+        Write-Host "RESPONSE: FAILED"
+        Write-Host "PACKETS LOST: 100%"
+    }
+    return
+}
+
+function checkNetwork{
+    Write-Host "========== NETWORK DIAGNOSTICS =========="
+    Write-Host ""
+    
+    Write-Host "Main Server: ONLINE"
+    if($script:networkFixed){
+        if($script:unknownDeviceRemoved){
+            Write-Host "Guest WiFi: ONLINE"
+            Write-Host "Reception Terminal: ONLINE"
+            Write-Host ""
+
+            Write-Host "Gateway Status: CONNECTED"
+            Write-Host "IP Configuration: VALID"
+            Write-Host "DNS Configuration: VALID"
+            Write-Host ""
+
+            Write-Host "NETWORK STATUS: OPERATIONAL"
+            Write-Host ""
+
+            Write-Host "All network components are functioning normally"
+            Write-Host "No further repairs required"
+            Write-Host ""
+        } else {
+            Write-Host "Guest WiFi: ONLINE"
+            Write-Host "Reception Terminal: ONLINE"
+            Write-Host ""
+
+            Write-Host "Gateway Status: CONNECTED"
+            Write-Host "IP Configuration: VALID"
+            Write-Host "DNS Configuration: VALID"
+            Write-Host ""
+
+            Write-Host "NETWORK STATUS: OPERATIONAL"
+            Write-Host ""
+
+            Write-Host "All network components are functioning normally"
+            Write-Host "No further repairs required"
+            Write-Host ""
+
+            Write-Host "WARNING: An unknown device is still connected to the network."
+            Write-Host "Connection status: ACTIVE"
+        }
+    } else {
+        Write-Host "Guest WiFi: OFFLINE"
+        Write-Host "Reception Terminal: ONLINE"
+        Write-Host ""
+
+        Write-Host "Gateway Status: ERROR"
+        Write-Host "IP Configuration: INVALID"
+        Write-Host "DNS Configuration: VALID"
+        Write-Host ""
+
+        Write-Host "ERROR: Gateway address is corrupted"
+        Write-Host ""
+        Write-Host "Further inspection required."
+    }
+}
+
+function configureNetwork {
+    Write-Host "========== NETWORK CONFIGURATION =========="
+    Write-Host ""
+
+    $gatewayAddress = Read-Host "Enter the correct gateway address"
+
+    if($gatewayAddress -eq "192.168.1.1"){
+        Write-Host "Gateway address successfully restored."
+        Write-Host "Network configuration updated."
+        $script:networkFixed = $true
+        return
+    } else {
+        Write-Host "ERROR: Invalid gateway address."
+        Write-Host "Please try again."
+        return
+    }
+}
+
+function restartServer {
+    Write-Host "Restarting motel network server..."
+    Write-Host ""
+    Start-Sleep -Seconds 2
+
+    Write-Host "Applying configuration..."
+    Write-Host "Establishing gateway connection..."
+    Write-Host "Testing guest WiFi..."
+
+    if(-not $script:networkFixed){
+        Write-Host "Guest WiFi: OFFLINE"
+        Write-Host "Reception Terminal: OFFLINE"
+        Write-Host "Security Connection: UNSTABLE"
+        Write-Host ""
+
+        Write-Host "NETWORK CORRUPTED. PLEASE RESTORE"
+    } elseif ($script:networkFixed -and -not $script:unknownDeviceRemoved) {
+        Write-Host "Guest WiFi: ONLINE"
+        Write-Host "Reception Terminal: ONLINE"
+        Write-Host "Security Connection: UNSTABLE"
+        Write-Host ""
+
+        Write-Host "NETWORK SUCCESSFULLY RESTORED."
+        $script:serverRestarted = $true
+    } else {
+        Write-Host "Guest WiFi: ONLINE"
+        Write-Host "Reception Terminal: ONLINE"
+        Write-Host "Security Connection: STABLE"
+        Write-Host ""
+
+        Write-Host "NETWORK SUCCESSFULLY RESTORED."
+        $script:serverRestarted = $true
+    }
+}
+
+function disconnectDevice {
+    if(-not $script:networkFixed){
+        Write-Host "ERROR: Network configuration is invalid." -ForegroundColor Red
+        Write-Host "Restore the gateway before disconnecting any devices."
+        return
+    }
+
+    Write-Host "Checking for unknown devices..."
+    Start-Sleep -Seconds 2
+    if($script:unknownDeviceRemoved) {
+        Write-Host "No unknown devices detected."
+        return
+    }
+
+    Write-Host "One unknown device detected..."
+    Start-Sleep -Seconds 2
+
+    Write-Host "Unknown device identified."
+    Write-Host "Device Location: UNKNOWN"
+
+    Write-Host ""
+    Start-Sleep -Seconds 2
+
+    Write-Host "Disconnecting device..."
+    Start-Sleep -Seconds 2
+
+    $script:unknownDeviceRemoved = $true
+    Write-Host ""
+
+    Write-Host "Unknown device successfully disconnected." -ForegroundColor Green
+
+
 }
