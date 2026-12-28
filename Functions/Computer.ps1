@@ -44,15 +44,40 @@ function open{
         [hashtable]$stats
     )
 
-    $foundFile = Get-ChildItem -Path ".\Files" -Recurse -File -Filter $FileName | Select-Object -First 1
+    $searchPaths = @(
+        "$PSScriptRoot/../Files",
+        "$PSScriptRoot/../Tasks"
+    )
 
+    $foundFile = $null
+
+    $searchName = $FileName -replace '\.exe$', '.txt'
+
+    foreach ($path in $searchPaths) {
+        if(Test-Path $path){
+            $foundFile = Get-ChildItem `
+            -Path $path `
+            -Recurse `
+            -File `
+            -Filter $searchName `
+            -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+        
+            if ($foundFile) {
+                break
+            }
+        }
+    }
     if($foundFile){
-        if($foundFile.Name -like "*entity*"){
+        if($foundFile.BaseName -like "*entity*"){
             $stats.entityAwareness += 25
             Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
         }
         Get-Content -Path $foundFile.FullName
-    } else {
+    }
+    
+    
+    else {
         Write-Host "Could not find '$FileName' anywhere inside the files folder" -ForegroundColor Red
     }
 }
@@ -119,8 +144,16 @@ function wait-PlayerCommand {
         "disconnectDevice" {
             disconnectDevice
         }
+
+        "taskManager" {
+            taskManager
+        }
+
+        "killProcess" {
+            killProcess -fileName $argument -stats $stats
+        }
         default {
-            Write-Host "Unknown command, try navdir, open, copy, or delete." -ForegroundColor Red
+            Write-Host "Unknown command" -ForegroundColor Red
         }
     }
 }
@@ -425,5 +458,80 @@ function disconnectDevice {
 
     Write-Host "Unknown device successfully disconnected." -ForegroundColor Green
 
+}
 
+# This is a hashtable required for the taskManager function
+$script:processes = [ordered]@{
+    "Kernel.exe" = "RUNNING"
+    "MotelServices.exe" = "RUNNING"
+    "Unknown_013.exe" = "RUNNING"
+    "RoomMonitor.exe" = "RUNNING"
+    "EntityHost.exe" = "RUNNING"
+}
+
+function taskManager {
+    Write-Host ""
+    Write-Host "========== TASK MANAGER ==========" -ForegroundColor Cyan
+    foreach ($process in $script:processes.Keys){
+        $status = $script:processes[$process]
+
+        if ($status -eq "RUNNING") {
+            $color = "Green"
+        } else {
+            $color = "Red"
+        }
+        Write-Host "$process : $status" -ForegroundColor $color
+    }
+}
+
+function killProcess {
+    param (
+        [string]$fileName,
+        [hashtable]$stats
+    )
+
+    $fileName = $fileName.Trim()
+
+    $actualName = $script:processes.Keys | Where-Object { $_ -ieq $fileName} | Select-Object -First 1
+
+    if (-not $actualName){
+        Write-Host "Process not found." -ForegroundColor Yellow
+        return
+    }
+    
+    if ($script:processes[$actualName] -eq "TERMINATED") {
+        Write-Host "Process has already been terminated."
+        return
+    }
+
+    switch ($actualName.toLower()) {
+        "kernel.exe" {
+            Write-Host "ERROR: Essential system process."
+            Write-Host "Termination denied" -ForegroundColor Red
+            $stats.systemIntegrity -= 15
+        }
+
+        "motelservices.exe" {
+            Write-Host "ERROR: Motel Management services cannot be terminated."
+            $stats.systemIntegrity -= 10
+        }
+
+        "roommonitor.exe" {
+            Write-Host "ERROR: Room monitoring cannot be terminated by admin."
+            $stats.systemIntegrity -= 10
+        }
+
+        "unknown_013.exe" {
+            $script:processes[$actualName] = "TERMINATED"
+
+            Write-Host "Process successfully terminated." -ForegroundColor Green
+
+            Write-Host "Unknown process removed."
+            $script:removeUnkown13 = $true
+        }
+
+        "entityhost.exe" {
+            # Need to add stuff here. Don't want it to be too simple
+        }
+    }
 }
