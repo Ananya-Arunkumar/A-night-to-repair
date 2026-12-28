@@ -59,7 +59,7 @@ while($password -ne "1939"){
     Write-Host "Sorry, that's not right"
     Write-Host "HINT: What year was Alan Turing's Bombe invented?"
     Write-Host ""
-    $password = Read-Host "PLEASE ENTER YOUR PASSWORD: "
+    $password = Read-Host "PLEASE ENTER YOUR PASSWORD: " -MaskInput
 }
 
 Write-Host ""
@@ -96,22 +96,35 @@ Write-Host "Below are your tasks and how to complete them: "
 Start-Sleep -Seconds 1
 Write-Host "1. Restore the corrupted motel guest database"
 Write-Host "    To do this, navigate through directories using navdir command"
-Write-Host "    To open files, type the open command"
-Write-Host "    To restore the file, you must make a copy of the corrupted file using copy command"
+Write-Host "    To open files, type the open <filename> command"
+Write-Host "    To restore the file, you must make a copy of the corrupted file using copyfile command"
 Write-Host "    Finish by deleting old corrupted file using delete command"
 Start-Sleep -Seconds 5
 Write-Host ""
 
 Write-Host "2. Repair the security system"
-Write-Host "    Inspect the security system status"
-Write-Host "    Identify a corrupted security configuration"
-Write-Host "    Locate the relevant configuration file"
-Write-Host "    Repair or replace the configuration"
-Write-Host "    Restart the security system"
-Write-Host "    Verify that the security system is operational"
+Write-Host "    The motel's security system has reported two malfunctioning cameras:"
+Write-Host "    One camera is offline, and the other has been disconnected. "
+Write-Host "    To restore the security system:"
+Write-Host "    - Use navdir to navigate through the directories and locate the security system files"
+Write-Host "    - Use open <filename> to inspect the camera diagnostic reports and identify the problems. Camera 3 requires a manual repair. "
+Write-Host "    - Once you have identified the issue, use repairCamera <cameraNumber> to restore it. "
+Write-Host "    - Investigate the disconnected connection status carefully using investigate <cameraNumber>. It may not be accidental."
+Write-Host "    - Once the offline camera has been restored, verify that the security system is operational. "
+Write-Host ""
+Write-Host "WARNING: Do not attempt to reconnect unknown devices or investigate suspicious connections without considering the consequences."
 
 Write-Host "3. Fix the network server"
-Write-Host ""
+Write-Host "    The motel's guest WiFi has gone offline, and the"
+Write-Host "    security connection is experiencing instability."
+Write-Host "    To restore network:"
+Write-Host "    - Use navdir and open <filename> to gather information from files in the Network subfolder"
+Write-Host "    - Use pingGateway to test network connection"
+Write-Host "    - Use checkNetwork to get a network diagnostic"
+Write-Host "    - Use configureNetwork to configure new network"
+Write-Host "    - Disconnect any unknown devices using disconnectDevice"
+Write-Host "    - Use restartServer to restart server and ensure everything is synced up"
+
 
 Write-Host "4. Investigate unknown processes"
 Write-Host "    "
@@ -163,7 +176,7 @@ while ($completedTasks.Count -lt 4) {
                 Write-Host "Task 1 is already complete." -ForegroundColor Yellow
             }
             else { 
-                $result = Task1
+                $result = Task1 -stats $stats
 
                 if ($result) {
                     $completedTasks += 1
@@ -181,9 +194,12 @@ while ($completedTasks.Count -lt 4) {
                 Write-Host "Task 2 is already complete." -ForegroundColor Yellow
             }
             else { 
-                $result = Task2
+                $result = Task2 -stats $stats
 
-                if ($result) {
+                if ($stats.entityAwareness -ge 100){
+                    exit
+                }
+                elseif ($result) {
                     $completedTasks += 2
                     Write-Host "Task 2 completed successfully!" -ForegroundColor Green
                 }
@@ -198,7 +214,7 @@ while ($completedTasks.Count -lt 4) {
                 Write-Host "Task 3 is already complete." -ForegroundColor Yellow
             }
             else { 
-                $result = Task3
+                $result = Task3 -stats $stats
 
                 if ($result) {
                     $completedTasks += 3
@@ -215,7 +231,7 @@ while ($completedTasks.Count -lt 4) {
                 Write-Host "Task 4 is already complete." -ForegroundColor Yellow
             }
             else { 
-                $result = Task4
+                $result = Task4 -stats $stats
 
                 if ($result) {
                     $completedTasks += 4
