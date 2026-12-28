@@ -40,11 +40,24 @@ function coolDown($stats) {
 }
 
 function Task1{
-    Write-Host "To begin, use navdir (list directories), open (open files), copy (copy files), or delete (delete files) commands to start"
+    param(
+        [hashtable]$stats
+    )
     
-    $taskComplete = $false
-    while(-not $taskComplete){
-        wait-PlayerCommand
+    Write-Host ""
+    Write-Host "========== DATABASE RECOVERY ==========" -ForegroundColor Cyan
+    Write-Host "The guest database is corrupted."
+    Write-Host "Your objective is to restore a working copy."
+    Write-Host ""
+    Write-Host "Available commands: "
+    Write-Host "navdir"
+    Write-Host "open <filename>"
+    Write-Host "copyfile <filename>"
+    Write-Host "delete <filename>"
+
+    
+    while($true){
+        wait-PlayerCommand -stats $stats
         
         $restoredFile = Test-Path ".\Files\Guest_Database\RESTORED_guest_records_CORRUPTED.txt"
         $corruptedFile = Test-Path ".\Files\Guest_Database\guest_records_CORRUPTED.txt"
@@ -52,20 +65,101 @@ function Task1{
         if ($restoredFile -and -not $corruptedFile) {
             Write-Host "DATABASE RESTORED!" -ForegroundColor Green
             $stats.repairProgress += 25
+            Start-Sleep -Seconds 2
             return $true
         }
-        
-    return $false
     }
-    
 }
 
 function Task2{
-    Write-Host ""
+    param(
+        [hashtable]$stats
+    )
+
+    $script:camera3Fixed = $false
+    $script:securityRestarted = $false
+    $script:camera4Safe = $false
+
+    Write-Host "========== SECURITY SYSTEM REPAIR =========="
+    Write-Host "The motel security system is malfunctioning."
+    Write-Host "Inspect the system and restore its functionality."
+    Write-Host "Available commands: "
+    Write-Host "navdir"
+    Write-Host "open <filename>"
+    Write-Host "repairCamera <cameraNumber>"
+    Write-Host "investigate <cameraNumber>"
+    Write-Host "restartSecurity"
+
+    while ($true) {
+        wait-PlayerCommand -stats $stats
+        if ($stats.entityAwareness -ge 100){
+            Write-Host ""
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "         UNKNOWN ENTITY DETECTED        " -ForegroundColor Red
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "The screen begins to flicker..."
+            Start-Sleep -Seconds 2
+            Write-Host "The computer is no longer responding."
+            Start-Sleep -Seconds 2
+            Write-Host "GAME OVER" -ForegroundColor Red
+
+            return $false
+        }
+
+        if($script:camera3Fixed -and $script:securityRestarted -and $script:camera4Safe){
+            Write-Host "SECURITY SYSTEM RESTORED!" -ForegroundColor Green
+
+            $stats.repairProgress += 25
+
+            return $true
+        }
+    }
 }
 
 function Task3{
-    Write-Host ""
+    param(
+        [hashtable]$stats
+    )
+
+    $script:networkFixed = $false
+    $script:unknownDeviceRemoved = $false
+    $script:serverRestarted = $false
+
+    Write-Host "========== NETWORK CONFIGURATION REPAIR =========="
+    Write-Host "The motel network is corrupted."
+    Write-Host "Inspect the system and restore its functionality."
+    Write-Host "Available commands: "
+    Write-Host "pingGateway"
+    Write-Host "checkNetwork"
+    Write-Host "configureNetwork"
+    Write-Host "restartServer"
+    Write-Host "disconnectDevice"
+
+    while ($true) {
+        wait-PlayerCommand -stats $stats
+        if ($stats.entityAwareness -ge 100){
+            Write-Host ""
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "         UNKNOWN ENTITY DETECTED        " -ForegroundColor Red
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "The screen begins to flicker..."
+            Start-Sleep -Seconds 2
+            Write-Host "The computer is no longer responding."
+            Start-Sleep -Seconds 2
+            Write-Host "GAME OVER" -ForegroundColor Red
+
+            return $false
+        }
+
+        if($script:networkFixed -and $script:serverRestarted -and $script:unknownDeviceRemoved){
+            Write-Host "NETWORK SYSTEM CONFIGURED SUCCESSFULLY!" -ForegroundColor Green
+
+            $stats.repairProgress += 25
+
+            return $true
+        }
+    }
+
 }
 
 function Task4{
