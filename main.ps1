@@ -1,10 +1,3 @@
-<#PLANNING
-A technician who is hired to fix all the main computer
-at a shady  spot. Objective is to fix the bug and get 
-the computer working again but if they pry too much,
-the scary entity awakens and kills the computer and
-the user. #>
-
 # Connecting other classes
 . "$PSScriptRoot/Functions/Computer.ps1"
 . "$PSScriptRoot/Functions/Diagnostics.ps1"
@@ -15,7 +8,6 @@ $stats = @{
     repairProgress = 0
     temperature = 38
     ramUsage = 30
-    virusLevel = 45
     entityAwareness = 0
 }
 
@@ -41,7 +33,7 @@ if ($start -eq "y") {
 }
 
 Write-Host ""
-Write-Host "INITALIZING SYSTEM..."
+Write-Host "INITIALIZING SYSTEM..."
 Write-Host "Connecting to remote server..."
 Write-Host ""
 Start-Sleep -Seconds 2
@@ -257,3 +249,149 @@ Write-Host "=============================================================" -Fore
 Write-Host "   ALL SYSTEMS RESTORED - MOTEL MAINFRAME ONLINE (100%)      " -ForegroundColor Green
 Write-Host "=============================================================" -ForegroundColor Green
 Write-Host "You pack up your tools and leave before sunrise. You survived."
+
+Start-Sleep -Seconds 2
+Write-Host ""
+Write-Host "An additional system report has been discovered."
+Write-Host ""
+
+Write-Host "The report appears to contain information about Room 013."
+Write-Host ""
+
+Write-Host "Would you like to investigate?"
+Write-Host ""
+
+Write-Host "[1] Access room 013 records and find out what happened"
+Write-Host "[2] Ignore the report and finish the job"
+
+$finalchoice = Read-Host "Select an option"
+
+if ($finalchoice -eq "2") {
+    Clear-Host
+
+    Write-Host "FINAL REPORT"
+    Write-Host ""
+
+    Write-Host "All motel systems successfully restored."
+    Write-Host "No further technical issues detected"
+    Write-Host ""
+
+    Start-Sleep -Seconds 3
+
+    Write-Host "You collect your equipment and leave the motel."
+    Start-Sleep -Seconds 3
+
+    Write-Host ""
+    Write-Host "As you reach your car, your phone vibrates."
+    Start-Sleep -Seconds 3
+
+    Write-Host ""
+    Write-Host "UNKNOWN NUMBER:"
+    Write-Host '"Thank you for fixing the computer.'
+    Write-Host 'We can see you much better now."'
+    Start-Sleep -Seconds 3
+
+    Write-Host ""
+    Write-Host "ENDING: JUST ANOTHER NIGHT"
+} else {
+    Write-Host ""
+    Write-Host "ACCESSING RESTRICTED DIRECTORY..."
+    Start-Sleep -Seconds 2
+    
+    Write-Host "ROOM 013 ARCHIVE"
+    Write-Host ""
+    Write-Host "Directory contains 1 archived file."
+    Write-Host ""
+    Write-Host "================== PROJECT EVERLASTING =================="
+    Write-Host "Led by: Dr. Morgan Elias"
+    Write-Host "Project Initiated: 06/14/2009"
+    Write-Host "Project Status: TERMINATED"
+    Write-Host "Research Location: Room 013"
+    Write-Host ""
+
+    Start-Sleep -Seconds 2
+
+    Write-Host "PROJECT OVERVIEW"
+    Write-Host ""
+    Write-Host "Project EVERLASTING was an experimental research"
+    Write-Host "initiative focused on the preservation of human"
+    Write-Host "conciousness through digital storage."
+    Write-Host ""
+    Write-Host "The primary objective was to develop a method of"
+    Write-Host "transferring human conciousness into a computational"
+    Write-Host "environment, theoretically allowing an individual"
+    Write-Host "to exist beyond the limitations of biological life."
+    Write-Host ""
+
+    Start-Sleep -Seconds 3
+
+    Write-Host "LEAD RESEARCHER: DR. MORGAN ELIAS"
+    Write-Host ""
+    Write-Host "Dr. Elias was a highly regarded computer scientist"
+    Write-Host "and electrical engineer."
+    Write-Host ""
+
+    Write-Host "Following several personal tragedies, their research"
+    Write-Host "became increasingly focused on the concept of"
+    Write-Host "digital immortality."
+    Write-Host ""
+
+    Write-Host "Their ultimate objective was to preserve their own"
+    Write-Host "consciousness indefinitely"
+    Write-Host ""
+
+    Start-Sleep -Seconds 3
+
+    Write-Host "EXPERIMENT RESULTS"
+    Write-Host ""
+    Write-Host "On 11/13/2015, the first successful consciousness"
+    Write-Host "transfer was recorded."
+    Write-Host ""
+
+    Write-Host "SUBJECT: DR. MORGAN ELIAS"
+    Write-Host "TRANSFER STATUS: SUCCESSFUL"
+    Write-Host "BIOLOGICAL STATUS: DECEASED"
+    Write-Host "DIGITAL STATUS: ACTIVE"
+    Write-Host ""
+
+    Start-Sleep -Seconds 3
+
+    Write-Host "ADDITIONAL OBSERVATION"
+    Write-Host ""
+    Write-Host "The subject demonstrated memory retention,"
+    Write-Host "independent thought, and the ability to communicate"
+    Write-Host "through the connected computer system"
+    Write-Host ""
+
+    Write-Host "However, the subsequent observations revealed"
+    Write-Host "unexplained changes in the subject's behaviour."
+    Write-Host ""
+
+    Write-Host "The subject repeatedly attempted to establish"
+    Write-Host "connections outside the research environment."
+    Write-Host ""
+
+    Start-Sleep -Seconds 3
+
+    Write-Host "FINAL RESEARCHER NOTE"
+    Write-Host ""
+    Write-Host "The experiment worked. I can hear them"
+    Write-Host ""
+    Write-Host "But I don't think he understands what happened."
+    Write-Host ""
+    Write-Host "They don't want to be let out. They want control."
+    Write-Host ""
+    Write-Host "That's why they never let people enter room 013"
+    Write-Host ""
+    Write-Host "Their servers... if anyone finds them, they'll shut it off"
+    Write-Host ""
+    Start-Sleep -Seconds 2
+    Write-Host "They're afraid of death"
+    Write-Host ""
+
+    Write-Host "DOCUMENT STATUS: ARCHIVED"
+    Write-Host "LAST MODIFIED: 11/13/2015"
+    Write-Host ""
+    Write-Host "=========================================================="
+
+}
