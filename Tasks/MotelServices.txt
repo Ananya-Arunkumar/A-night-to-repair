@@ -1,0 +1,19 @@
+PROCESS NAME: MotelServices.exe
+PROCESS ID: 0002
+STATUS: RUNNING
+
+DESCRIPTION:
+Primary motel management process. Responsible for handling
+guest reservations, room assignments, payment records, and 
+internal motel administration.
+
+CPU USAGE: 18%
+MEMORY USAGE: 310 MB
+
+LAST MODIFIED: 08/21/2015
+
+SYSTEM NOTE:
+This process is essential for normal motel operations. Termination
+may result in loss of administrative functionality.
+
+ADMINISTRATOR REMINDER: Do not terminate this process while motel is occupied

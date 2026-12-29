@@ -1,0 +1,15 @@
+PROCESS NAME: Kernel.exe
+PROCESS ID: 0001
+STATUS: RUNNING
+
+DESCRIPTION:
+Core operating system component. Responsible for memory allocation,
+system communication, and essential computer operations
+
+CPU USAGE: 12%
+MEMORY USAGE: 240 MB
+
+LAST MODIFIED: 08/21/2015
+
+SYSTEM NOTE:
+This process must remain active while computer is operational.
