@@ -10,10 +10,6 @@ if ($stats.battery -le 10){
         $stats.battery -= 10
         $stats.systemIntegrity -=2
     }
-    if($stats.virusLevel -ge 80){
-        $stats.systemIntegrity -=50
-        $stats.repairProgress -= 20
-    }
 }
 function checkStats($stats){
     Write-Host ""
@@ -23,7 +19,6 @@ function checkStats($stats){
     Write-Host "Repair Progress: $($stats.repairProgress)%"
     Write-Host "Temperature: $($stats.temperature) C"
     Write-Host "RAM Usage: $($stats.ramUsage)%"
-    Write-Host "Virus Level: $($stats.virusLevel)%"
     updateStats -stats $stats
 }
 
@@ -70,7 +65,7 @@ function open{
     }
     if($foundFile){
         if($foundFile.BaseName -like "*entity*"){
-            $stats.entityAwareness += 25
+            $stats.entityAwareness += 10
             Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
         }
         if ($foundFile.BaseName -eq "EntityHost") {
@@ -108,7 +103,7 @@ function wait-PlayerCommand {
             open -FileName $argument -stats $stats
         }
 
-        "copy" {
+        "copyfile" {
             copyfile -FileName $argument
         }
 
@@ -457,6 +452,8 @@ function disconnectDevice {
     Start-Sleep -Seconds 2
 
     $script:unknownDeviceRemoved = $true
+    $script:serverRestarted = $false
+
     Write-Host ""
 
     Write-Host "Unknown device successfully disconnected." -ForegroundColor Green

@@ -1,10 +1,3 @@
-<#PLANNING
-A technician who is hired to fix all the main computer
-at a shady  spot. Objective is to fix the bug and get 
-the computer working again but if they pry too much,
-the scary entity awakens and kills the computer and
-the user. #>
-
 # Connecting other classes
 . "$PSScriptRoot/Functions/Computer.ps1"
 . "$PSScriptRoot/Functions/Diagnostics.ps1"
@@ -15,7 +8,6 @@ $stats = @{
     repairProgress = 0
     temperature = 38
     ramUsage = 30
-    virusLevel = 45
     entityAwareness = 0
 }
 
@@ -41,7 +33,7 @@ if ($start -eq "y") {
 }
 
 Write-Host ""
-Write-Host "INITALIZING SYSTEM..."
+Write-Host "INITIALIZING SYSTEM..."
 Write-Host "Connecting to remote server..."
 Write-Host ""
 Start-Sleep -Seconds 2

@@ -61,6 +61,20 @@ function Task1{
         
         $restoredFile = Test-Path ".\Files\Guest_Database\RESTORED_guest_records_CORRUPTED.txt"
         $corruptedFile = Test-Path ".\Files\Guest_Database\guest_records_CORRUPTED.txt"
+        
+        if ($stats.entityAwareness -ge 100){
+            Write-Host ""
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "         UNKNOWN ENTITY DETECTED        " -ForegroundColor Red
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "The screen begins to flicker..."
+            Start-Sleep -Seconds 2
+            Write-Host "The computer is no longer responding."
+            Start-Sleep -Seconds 2
+            Write-Host "GAME OVER" -ForegroundColor Red
+
+            return $false
+        }
 
         if ($restoredFile -and -not $corruptedFile) {
             Write-Host "DATABASE RESTORED!" -ForegroundColor Green
