@@ -168,6 +168,8 @@ function Task4{
     )
 
     $script:removeUnkown13 = $false
+    $script:entityHostInvestigated = $false
+    
 
     Write-Host "========== INVESTIGATE UNKNOWN PROCESSES =========="
     Write-Host "There are unknown tasks being run on this computer."
@@ -188,7 +190,7 @@ function Task4{
             return $false
         }
 
-        if($script:removeUnkown13) {
+        if($script:removeUnkown13 -and $script:entityHostInvestigated) {
             Write-Host "UNKNOWN PROCESS REMOVED! TASK 4 COMPLETED!" -ForegroundColor Green
 
             $stats.repairProgress += 25

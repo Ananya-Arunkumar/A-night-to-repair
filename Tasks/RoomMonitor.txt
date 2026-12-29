@@ -1,0 +1,20 @@
+PROCESS NAME: RoomMonitor.exe
+PROCESS ID: 0004
+STATUS: RUNNING
+
+DESCRIPTION:
+Room monitoring and occupancy management software. Responsible
+for tracking room availability, monitoring room status, and 
+communicating with the motel security system.
+
+CPU USAGE: 8%
+MEMORY USAGE: 175 MB
+
+LAST MODIFIED: 09/02/2015
+
+SYSTEM NOTE: This process is required for motel security operations.
+
+WARNING: Unexpected termination may result in loss of room monitoring
+capabilities and interruption of security services.
+
+ADMINISTRATOR REMINDER: DO NOT TERMINATE WHILE SECURITY SYSTEM IS ACTIVE.

@@ -1,0 +1,29 @@
+PROCESS NAME: EntityHost.exe
+PROCESS ID: 0005
+STATUS: RUNNING
+
+DESCRIPTION:
+System background process
+
+No official documentation available
+
+CPU USAGE: 0%
+MEMORY USAGE: 0 MB
+
+LAST MODIFIED: 11/13/2015
+
+SYSTEM NOTE: Process is responsible for maintaining system stability
+
+WARNING: This process cannot be identified through standard diagnostic procedures.
+
+ADDITIONAL INFORMATION: Process was not present during the original system installation
+
+Attempts to access process configuration have been denied.
+
+ADMINISTRATOR REMINDER: Terminating this process could have unintented consequences
+______________________________________________________________________________________________________
+
+UNEXPECTED SYSTEM MESSAGE: 
+
+Why are you looking for me?
+______________________________________________________________________________________________________

@@ -73,6 +73,9 @@ function open{
             $stats.entityAwareness += 25
             Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
         }
+        if ($foundFile.BaseName -eq "EntityHost") {
+            $script:entityHostInvestigated = $true
+        }
         Get-Content -Path $foundFile.FullName
     }
     
@@ -532,6 +535,26 @@ function killProcess {
 
         "entityhost.exe" {
             # Need to add stuff here. Don't want it to be too simple
+            if (-not $script:entityHostInvestigated) {
+                Write-Host "ERROR: Insufficient process information."
+                Write-Host "Please investigate this process before termination."
+                return
+            }
+
+            Write-Host "WARNING: This process is connected to multiple system services."
+            $confirmation = Read-Host "Attempt termination? (y/n)"
+
+            if ($confirmation.ToLower() -eq "y") {
+                Write-Host "Termination request submitted."
+                Start-Sleep -Seconds 2
+
+                Write-Host "ERROR: Process termination denied."
+                Write-Host "An external connection is preventing termination."
+
+                $stats.entityAwareness += 100
+            } else {
+                Write-Host "Termination cancelled."
+            }
         }
     }
 }
