@@ -15,6 +15,7 @@ $stats = @{
 
 
 Write-Host "============WELCOME TO A NIGHT TO REPAIR============"
+Write-Host "              Made by Ananya Arunkumar              "
 Start-Sleep -Seconds 1
 Write-Host "You are a technician hired to fix the main computer, this computer at an old motel"
 Write-Host "The motel is counting on you to fix their main organizational system"
@@ -46,14 +47,14 @@ Start-Sleep -Seconds 2
 
 Write-Host "UNKNOWN USER - PLEASE SIGN IN"
 
-$password = Read-Host "PLEASE ENTER YOUR PASSWORD: "
+$password = Read-Host "PLEASE ENTER YOUR PASSWORD"
 
 while($password -ne "1939"){
     Start-Sleep -Seconds 2
     Write-Host "Sorry, that's not right"
     Write-Host "HINT: What year was Alan Turing's Bombe invented?"
     Write-Host ""
-    $password = Read-Host "PLEASE ENTER YOUR PASSWORD: "
+    $password = Read-Host "PLEASE ENTER YOUR PASSWORD"
 }
 
 Write-Host ""
