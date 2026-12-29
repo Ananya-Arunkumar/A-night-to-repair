@@ -1,4 +1,3 @@
-. "$PSScriptRoot/Functions/Computer.ps1"
 
 function charge($stats){
     if($stats.battery -ge 100){
