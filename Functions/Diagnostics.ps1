@@ -61,6 +61,20 @@ function Task1{
         
         $restoredFile = Test-Path ".\Files\Guest_Database\RESTORED_guest_records_CORRUPTED.txt"
         $corruptedFile = Test-Path ".\Files\Guest_Database\guest_records_CORRUPTED.txt"
+        
+        if ($stats.entityAwareness -ge 100){
+            Write-Host ""
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "         UNKNOWN ENTITY DETECTED        " -ForegroundColor Red
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "The screen begins to flicker..."
+            Start-Sleep -Seconds 2
+            Write-Host "The computer is no longer responding."
+            Start-Sleep -Seconds 2
+            Write-Host "GAME OVER" -ForegroundColor Red
+
+            return $false
+        }
 
         if ($restoredFile -and -not $corruptedFile) {
             Write-Host "DATABASE RESTORED!" -ForegroundColor Green
@@ -163,5 +177,39 @@ function Task3{
 }
 
 function Task4{
-    Write-Host ""
+    param (
+        [hashtable]$stats
+    )
+
+    $script:removeUnkown13 = $false
+    $script:entityHostInvestigated = $false
+    
+
+    Write-Host "========== INVESTIGATE UNKNOWN PROCESSES =========="
+    Write-Host "There are unknown tasks being run on this computer."
+    Write-Host "Inspect the task manager and investigate."
+    Write-Host "You may need to kill some processes, others are best left alone."
+    Write-Host " "
+    Write-Host "Available commands: "
+    Write-Host "taskManager"
+    Write-Host "open <filename>"
+    Write-Host "killProcess <process>"
+
+    while ($true) {
+        wait-PlayerCommand -stats $stats
+
+        if($stats.entityAwareness -ge 100) {
+            Write-Host "UNKNOWN ENTITY DETECTED" -ForegroundColor Red
+            Write-Host "GAME OVER"
+            return $false
+        }
+
+        if($script:removeUnkown13 -and $script:entityHostInvestigated) {
+            Write-Host "UNKNOWN PROCESS REMOVED! TASK 4 COMPLETED!" -ForegroundColor Green
+
+            $stats.repairProgress += 25
+
+            return $true
+        }
+    }
 }
