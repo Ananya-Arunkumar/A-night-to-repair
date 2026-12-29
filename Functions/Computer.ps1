@@ -1,4 +1,3 @@
-. "$PSScriptRoot/Functions/Diagnostics.ps1"
 
 function updateStats($stats){
 if ($stats.battery -le 10){
@@ -22,7 +21,7 @@ function checkStats($stats){
     updateStats -stats $stats
 }
 
-function taskManager{
+function taskManagement{
     Write-Host "[1] Kernel - 12% CPU Use"
     Write-Host "[2] Facebook - 20% CPU Use"
     Write-Host "[3] Thermal Camera - 11% CPU Use"
@@ -39,49 +38,70 @@ function open{
         [hashtable]$stats
     )
 
-    $searchPaths = @(
-        "$PSScriptRoot/../Files",
-        "$PSScriptRoot/../Tasks"
-    )
+    $filesPath = Join-Path $script:GameRoot "Files"
+    $tasksPath = Join-Path $script:GameRoot "Tasks"
 
-    $foundFile = $null
+    $searchPaths = @($filesPath, $tasksPath)
 
     $searchName = $FileName -replace '\.exe$', '.txt'
 
+    $foundFile = $null
+
     foreach ($path in $searchPaths) {
-        if(Test-Path $path){
-            $foundFile = Get-ChildItem `
-            -Path $path `
-            -Recurse `
-            -File `
-            -Filter $searchName `
-            -ErrorAction SilentlyContinue |
-            Select-Object -First 1
-        
+
+        if (Test-Path -LiteralPath $path) {
+
+            $files = @(Get-ChildItem -LiteralPath $path -Recurse -File)
+
+            $foundFile = $files |
+                Where-Object { $_.Name -ieq $searchName } |
+                Select-Object -First 1
+
             if ($foundFile) {
                 break
             }
         }
     }
-    if($foundFile){
-        if($foundFile.BaseName -like "*entity*"){
+
+    if ($foundFile) {
+
+        if ($foundFile.BaseName -like "*entity*") {
             $stats.entityAwareness += 10
             Write-Host "[WARNING: ENTITY AWARENESS INCREASED]" -ForegroundColor Red
         }
+
         if ($foundFile.BaseName -eq "EntityHost") {
             $script:entityHostInvestigated = $true
         }
-        Get-Content -Path $foundFile.FullName
-    }
-    
-    
-    else {
-        Write-Host "Could not find '$FileName' anywhere inside the files folder" -ForegroundColor Red
+
+        Write-Host "`nFOUND FILE:" -ForegroundColor Green
+        Write-Host $foundFile.FullName
+
+        $content = Get-Content -LiteralPath $foundFile.FullName -Raw
+
+        Write-Host "------------------------------"
+        Write-Host $content
+        Write-Host "------------------------------"
+
+    } else {
+
+        Write-Host "Could not find '$FileName'" -ForegroundColor Red
+
     }
 }
 
 function navdir{
-    Get-ChildItem -Path ".\Files" -Recurse | Select-Object Directory, Name
+    
+    $filesPath = Join-Path $script:GameRoot "Files"
+
+
+    $files = @(Get-ChildItem -LiteralPath $filesPath -Recurse -File)
+
+
+    foreach ($file in $files) {
+        Write-Host $file.FullName
+    }
+
 }
 
 function wait-PlayerCommand {
