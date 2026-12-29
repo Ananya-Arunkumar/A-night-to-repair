@@ -14,7 +14,7 @@ function charge($stats){
 function coolDown($stats) {
     Write-Host "Reduce workload! End four unnecessary tasks now!"
     Write-Host ""
-    taskManager
+    taskManagement
     Write-Host ""
     Write-Host "Which 4 tasks are you ending?"
     $removedTasks = @()

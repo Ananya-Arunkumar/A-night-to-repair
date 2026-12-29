@@ -22,7 +22,7 @@ function checkStats($stats){
     updateStats -stats $stats
 }
 
-function taskManager{
+function taskManagement{
     Write-Host "[1] Kernel - 12% CPU Use"
     Write-Host "[2] Facebook - 20% CPU Use"
     Write-Host "[3] Thermal Camera - 11% CPU Use"

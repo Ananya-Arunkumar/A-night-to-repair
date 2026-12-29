@@ -51,7 +51,7 @@ while($password -ne "1939"){
     Write-Host "Sorry, that's not right"
     Write-Host "HINT: What year was Alan Turing's Bombe invented?"
     Write-Host ""
-    $password = Read-Host "PLEASE ENTER YOUR PASSWORD: " -MaskInput
+    $password = Read-Host "PLEASE ENTER YOUR PASSWORD: "
 }
 
 Write-Host ""
@@ -119,7 +119,13 @@ Write-Host "    - Use restartServer to restart server and ensure everything is s
 
 
 Write-Host "4. Investigate unknown processes"
-Write-Host "    "
+Write-Host "    The motel has some unknown processes running."
+Write-Host "    Investigate them. Remember, not all processes"
+Write-Host "    are best removed."
+Write-Host "    To investigate and deal with:"
+Write-Host "    - Use taskManager to look at currently running processes"
+Write-Host "    - Use open <filename> to look into each process"
+Write-Host "    - Use killProcess <processname> to end a process"
 Write-Host ""
 
 Write-Host "(1) Restore Corrupted Hotel Database"
@@ -162,7 +168,7 @@ while ($completedTasks.Count -lt 4) {
 
     $choice = Read-Host "`nSelect an option"
 
-    switch ($choice.toUpper()) {
+    switch ($choice) {
         "1" {
             if (1 -in $completedTasks) {
                 Write-Host "Task 1 is already complete." -ForegroundColor Yellow
