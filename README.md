@@ -39,7 +39,9 @@ Finally, the part you've all been waiting for. There are 2 ways to do this:
 3. Open Windows Powershell
 4. Navigate to the game folder
    - Keep in mind, this looks different for everyone, depending on where you saved it
-   - Please google how to navigate through your directories 
+   - I use the command 'cd <path>' but this requires you navigating one by one
+   - Google is very useful for this
+   - Another thing I figured out is that A Night to Repair has to be in quotes (e.g. cd "A Night to Repair")
 5. Run ```.\main.ps1```
 6. Go fix that computer!
 
