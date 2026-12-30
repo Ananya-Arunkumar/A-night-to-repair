@@ -15,7 +15,9 @@ I first started out with the main.ps1 to hold the main gameplay. Then there are 
 - ***Computer.ps1***: Holds all terminal commands
 - ***Diagnostics.ps1***: Holds all tasks + Cool and Charge (Task1, Task2, Task3, Task4)
 
-I connected all the files together by dotsourching, which let me say, definitely caused some problems. In the end, we got it to work though! The main problem with this project was the lack of resources for powershell language. I felt that there's not nearly as much information on this as there is for python or java or other languages. However, we were able to get stuff done with the things I had. 
+I connected all the files together by dotsourching, which let me say, definitely caused some problems. In the end, we got it to work though! The main problem with this project was the lack of resources for powershell language. I felt that there's not nearly as much information on this as there is for python or java or other languages. However, we were able to get stuff done with the things I had.
+
+**NOTE:** If anyone is looking at the commits for this, I want to clarify that a lot of it came from me messing up with the files and having to reupload them. That is why there are a lot of rather repetitive commits.
 
 ## *How to run*
 
@@ -61,12 +63,14 @@ The opening
 
 <img width="657" height="135" alt="Screenshot 2026-12-29 002218" src="https://github.com/user-attachments/assets/6af9568e-aa0a-44d4-a245-a9ff7dcc998e" />
 
+
 This function was quite troublesome to get to work
 
-<img width="289" height="464" alt="Screenshot 2026-12-29 234800" src="https://github.com/user-attachments/assets/350ed933-d029-47e1-a720-807b8b80a36e" />
+<img width="565" height="283" alt="Screenshot 2026-12-29 234635" src="https://github.com/user-attachments/assets/9a7423db-b256-4733-815c-da87ffe4b7fa" />
+
 
 Safe to say, there are a lot of files
 
-<img width="565" height="283" alt="Screenshot 2026-12-29 234635" src="https://github.com/user-attachments/assets/9a7423db-b256-4733-815c-da87ffe4b7fa" />
+<img width="289" height="464" alt="Screenshot 2026-12-29 234800" src="https://github.com/user-attachments/assets/350ed933-d029-47e1-a720-807b8b80a36e" />
 
 
